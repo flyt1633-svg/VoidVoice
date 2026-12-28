@@ -1,0 +1,41 @@
+name: VoidVoice
+options:
+  bundleIdPrefix: ai.venice
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+targets:
+  VoidVoice:
+    type: application
+    platform: iOS
+    sources:
+      - path: VoidVoice
+        excludes:
+          - "**/*.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.venice.voidvoice
+        INFOPLIST_FILE: VoidVoice/Info.plist
+        CODE_SIGN_ENTITLEMENTS: VoidVoice/VoidVoice.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: VoidVoiceBroadcast
+        embed: extensions
+  VoidVoiceBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Broadcast
+        excludes:
+          - "**/*.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.venice.voidvoice.broadcast
+        INFOPLIST_FILE: Broadcast/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Broadcast/Broadcast.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
